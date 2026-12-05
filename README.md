@@ -50,8 +50,8 @@ Check any domain instantly. Detects disposable email providers, public webmail, 
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `query` | query | string | ✅ | The domain to validate. Accepts raw domains (`tempmail.org`), full URLs (`https://www.tempmail.org/page`), or domains with `www.` prefix, all are normalized automatically. |
-| `certificate_transparency` | query | boolean | — | Enable Certificate Transparency lookup. Returns SSL/TLS certificate history, current certificate, issuers, and all Subject Alternative Names (SANs) ever associated with the domain. Adds 1-5 seconds of latency. |
+| `query` | query | string | ✅ | Domain to validate. A raw domain, a full URL, or a `www.` prefix is accepted. The value is normalized before lookup. |
+| `certificate_transparency` | query | boolean | — | Include SSL/TLS certificate history from Certificate Transparency logs. **Default:** `false`. This adds **1 to 5 seconds**. |
 
 ### Python example
 
@@ -176,7 +176,7 @@ Example response from the API reference, abridged.
 | `dns` | object |  |
 | `dns.mx` | boolean |  |
 | `dns.spf` | string |  |
-| `dns.dmarc` | object |  |
+| `dns.dmarc` | null |  |
 | `dns.spf_valid` | boolean |  |
 | `dns.mx_records[]` | object[] |  |
 | `dns.dmarc_valid` | boolean |  |
